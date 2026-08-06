@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Student Applications</title>
+<link rel="stylesheet" href="/static/style.css" />
+
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>CareerLaunch</h1>
+            <p>Launch your career, one interview at a time</p>
+        </div>
+
+    <nav>
+        <ul>
+         
+          
+            <li><a href="/student/login_info">Student Applications</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+           
+        </ul>
+    </nav>
+     <div class="header-actions">
+      {% if session.get("student_id") %}
+      <a href="/student/logout" class="button outline">Logout</a>
+      {% elif session.get("admin_id") %}
+      <a href="/admin/logout" class="button outline">Logout</a>
+      {% else %}
+      <a href="/student/login" class="button outline">Student Login</a>
+      <a href="/student/signup" class="register-btn">Register</a>
+      <a href="/admin/login" class="button outline">Admin</a>
+      {% endif %}
+    </div>
+</header>
+
+<main class="page-shell">
+    <div class="page-heading">
+        <h2>Student Applications</h2>
+        <p>Review submitted applications and access each resume quickly.</p>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Address</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Resume</th>
+                <th>Status</th>
+            </tr>
+
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.fullname }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.address }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.phone }}</td>
+                <td>
+                    {% if student.resume %}
+                    <a href="{{ url_for('static', filename=student.resume) }}" target="_blank" class="resume-link">
+                        View Resume
+                    </a>
+                    {% else %}
+                    <span class="empty-text">No resume uploaded</span>
+                    {% endif %}
+                </td>
+                <td><span class="status-badge pending">Pending Review</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</main>
+
+</body>
+</html>
